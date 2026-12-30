@@ -1,0 +1,89 @@
+{
+  "benchmark": "Prompt2JSON-6D",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "n": 180,
+      "domains": {
+        "calendar_scheduling": 30,
+        "data_reporting": 30,
+        "ecommerce_order": 30,
+        "it_support": 30,
+        "smart_home": 30,
+        "travel_booking": 30
+      },
+      "priorities": {
+        "high": 45,
+        "low": 52,
+        "medium": 37,
+        "urgent": 46
+      },
+      "avg_prompt_chars": 125.5,
+      "avg_target_chars": 222.9
+    },
+    "val": {
+      "n": 36,
+      "domains": {
+        "calendar_scheduling": 6,
+        "data_reporting": 6,
+        "ecommerce_order": 6,
+        "it_support": 6,
+        "smart_home": 6,
+        "travel_booking": 6
+      },
+      "priorities": {
+        "high": 9,
+        "low": 9,
+        "medium": 7,
+        "urgent": 11
+      },
+      "avg_prompt_chars": 127.2,
+      "avg_target_chars": 224.0
+    },
+    "test_id": {
+      "n": 96,
+      "domains": {
+        "calendar_scheduling": 16,
+        "data_reporting": 16,
+        "ecommerce_order": 16,
+        "it_support": 16,
+        "smart_home": 16,
+        "travel_booking": 16
+      },
+      "priorities": {
+        "high": 24,
+        "low": 27,
+        "medium": 26,
+        "urgent": 19
+      },
+      "avg_prompt_chars": 126.3,
+      "avg_target_chars": 223.4
+    },
+    "test_ood": {
+      "n": 96,
+      "domains": {
+        "calendar_scheduling": 16,
+        "data_reporting": 16,
+        "ecommerce_order": 16,
+        "it_support": 16,
+        "smart_home": 16,
+        "travel_booking": 16
+      },
+      "priorities": {
+        "high": 24,
+        "low": 25,
+        "medium": 26,
+        "urgent": 21
+      },
+      "avg_prompt_chars": 164.0,
+      "avg_target_chars": 224.5
+    }
+  },
+  "total_examples": 408,
+  "leakage_checks": {
+    "prompt_overlap_count": 0,
+    "id_template_count": 18,
+    "ood_template_count": 12,
+    "template_overlap_count": 0
+  }
+}

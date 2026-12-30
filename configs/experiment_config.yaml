@@ -1,0 +1,65 @@
+project:
+  name: "Prompt2JSON-LoRA"
+  seed: 42
+  model_name: "HuggingFaceTB/SmolLM2-135M"
+  use_chat_template: false
+  max_seq_len: 288
+  max_new_tokens: 130
+
+data:
+  output_dir: "data"
+  train_per_domain: 30
+  val_per_domain: 6
+  test_id_per_domain: 16
+  test_ood_per_domain: 16
+  seed: 42
+
+training:
+  # Controlled shared hyperparameters across all learned methods
+  epochs: 3
+  micro_batch_size: 4
+  grad_accum_steps: 4  # effective batch size = 16
+  warmup_ratio: 0.10
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  lr_scheduler: "cosine"
+  eval_every_epoch: true
+  num_threads: 12
+  dtype: "float32"
+
+  # Method-specific learning rates & adapter configs
+  prompt_tuning:
+    num_virtual_tokens: 20
+    learning_rate: 0.03
+    init_method: "TEXT"
+    init_text: "Extract JSON domain action priority params:"
+
+  lora_primary:
+    r: 8
+    lora_alpha: 16
+    lora_dropout: 0.05
+    learning_rate: 0.0008
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+  prompt_plus_lora:
+    num_virtual_tokens: 20
+    prompt_lr: 0.02
+    r: 8
+    lora_alpha: 16
+    lora_dropout: 0.05
+    lora_lr: 0.0008
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+  ablations:
+    ranks: [4, 16]
+    target_sets:
+      attn_qv: ["q_proj", "v_proj"]
+      attn_qkvo: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    run_unmasked_loss: true
+
+evaluation:
+  few_shot_k: 3
+  bootstrap_resamples: 10000
+  confidence_level: 0.95
+  outputs_dir: "outputs"
+

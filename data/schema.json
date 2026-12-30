@@ -1,0 +1,233 @@
+{
+  "system_instruction": "Extract a single valid JSON with keys domain, action, priority, params. Domains: calendar_scheduling, it_support, ecommerce_order, travel_booking, smart_home, data_reporting. Priorities: low, medium, high, urgent. Use null if unspecified. JSON only.",
+  "schema": {
+    "version": "1.0",
+    "name": "Prompt2JSON-6D",
+    "top_level_keys": [
+      "domain",
+      "action",
+      "priority",
+      "params"
+    ],
+    "priorities": [
+      "low",
+      "medium",
+      "high",
+      "urgent"
+    ],
+    "domains": {
+      "calendar_scheduling": {
+        "actions": [
+          "create_event",
+          "reschedule_event",
+          "cancel_event",
+          "find_availability"
+        ],
+        "params": {
+          "title": {
+            "type": "str",
+            "nullable": false
+          },
+          "date": {
+            "type": "str",
+            "nullable": false
+          },
+          "time": {
+            "type": "str",
+            "nullable": true
+          },
+          "duration_minutes": {
+            "type": "int",
+            "nullable": true
+          },
+          "participants": {
+            "type": "list_str",
+            "nullable": false
+          },
+          "location": {
+            "type": "str",
+            "nullable": true
+          }
+        }
+      },
+      "it_support": {
+        "actions": [
+          "create_ticket",
+          "escalate_ticket",
+          "reset_access",
+          "request_software"
+        ],
+        "params": {
+          "system": {
+            "type": "str",
+            "nullable": false
+          },
+          "issue_summary": {
+            "type": "str",
+            "nullable": false
+          },
+          "impact_scope": {
+            "type": "enum",
+            "values": [
+              "individual",
+              "team",
+              "organization"
+            ],
+            "nullable": false
+          },
+          "requester": {
+            "type": "str",
+            "nullable": false
+          },
+          "ticket_id": {
+            "type": "str",
+            "nullable": true
+          }
+        }
+      },
+      "ecommerce_order": {
+        "actions": [
+          "place_order",
+          "track_shipment",
+          "initiate_return",
+          "modify_order"
+        ],
+        "params": {
+          "order_id": {
+            "type": "str",
+            "nullable": true
+          },
+          "item_name": {
+            "type": "str",
+            "nullable": false
+          },
+          "quantity": {
+            "type": "int",
+            "nullable": true
+          },
+          "reason": {
+            "type": "str",
+            "nullable": true
+          },
+          "express_shipping": {
+            "type": "bool",
+            "nullable": false
+          }
+        }
+      },
+      "travel_booking": {
+        "actions": [
+          "book_flight",
+          "book_hotel",
+          "cancel_trip",
+          "modify_reservation"
+        ],
+        "params": {
+          "origin": {
+            "type": "str",
+            "nullable": true
+          },
+          "destination": {
+            "type": "str",
+            "nullable": false
+          },
+          "start_date": {
+            "type": "str",
+            "nullable": false
+          },
+          "end_date": {
+            "type": "str",
+            "nullable": true
+          },
+          "travelers": {
+            "type": "int",
+            "nullable": false
+          },
+          "cabin_or_tier": {
+            "type": "enum",
+            "values": [
+              "economy",
+              "business",
+              "standard",
+              "suite"
+            ],
+            "nullable": false
+          }
+        }
+      },
+      "smart_home": {
+        "actions": [
+          "set_climate",
+          "control_lighting",
+          "lock_security",
+          "schedule_routine"
+        ],
+        "params": {
+          "room": {
+            "type": "str",
+            "nullable": false
+          },
+          "device": {
+            "type": "str",
+            "nullable": false
+          },
+          "target_value": {
+            "type": "str_or_int",
+            "nullable": true
+          },
+          "state": {
+            "type": "enum",
+            "values": [
+              "on",
+              "off",
+              "locked",
+              "unlocked",
+              "auto"
+            ],
+            "nullable": false
+          },
+          "schedule_time": {
+            "type": "str",
+            "nullable": true
+          }
+        }
+      },
+      "data_reporting": {
+        "actions": [
+          "generate_report",
+          "export_dataset",
+          "create_alert",
+          "run_query"
+        ],
+        "params": {
+          "metric": {
+            "type": "str",
+            "nullable": false
+          },
+          "time_range": {
+            "type": "str",
+            "nullable": false
+          },
+          "output_format": {
+            "type": "enum",
+            "values": [
+              "pdf",
+              "csv",
+              "json",
+              "dashboard"
+            ],
+            "nullable": false
+          },
+          "threshold": {
+            "type": "number",
+            "nullable": true
+          },
+          "recipient": {
+            "type": "str",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}

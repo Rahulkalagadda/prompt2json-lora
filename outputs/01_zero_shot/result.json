@@ -1,0 +1,142 @@
+{
+  "exp_name": "01_zero_shot",
+  "method": "zero_shot",
+  "config": {
+    "base_model": "HuggingFaceTB/SmolLM2-135M",
+    "few_shot_k": 0,
+    "seed": 42
+  },
+  "efficiency": {
+    "trainable_params": 0,
+    "total_params": 134515008,
+    "trainable_pct": 0.0,
+    "adapter_size_mb": 0.0,
+    "train_wall_sec": 0.0,
+    "peak_rss_mb": 1192.5
+  },
+  "best_epoch": null,
+  "best_val_loss": null,
+  "history": [],
+  "step_history": [],
+  "test_id": {
+    "n": 96,
+    "raw_json_valid_pct": 0.0,
+    "json_valid_pct": 6.25,
+    "schema_compliant_pct": 0.0,
+    "exact_match_strict_pct": 0.0,
+    "exact_match_pct": 0.0,
+    "domain_acc_pct": 0.0,
+    "action_acc_pct": 0.0,
+    "priority_acc_pct": 1.04,
+    "field_precision_pct": 9.38,
+    "field_recall_pct": 0.38,
+    "field_f1_pct": 0.72,
+    "error_taxonomy": {
+      "INVALID_JSON": 90,
+      "WRONG_ACTION": 3,
+      "WRONG_DOMAIN": 2,
+      "WRONG_SCHEMA_KEYS": 1
+    },
+    "per_domain": {
+      "calendar_scheduling": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 2.7
+      },
+      "data_reporting": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "ecommerce_order": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "it_support": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "smart_home": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 1.33
+      },
+      "travel_booking": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      }
+    },
+    "eval_wall_sec": 135.03,
+    "latency_ms_per_example": 1406.6,
+    "throughput_ex_per_sec": 0.71
+  },
+  "test_ood": {
+    "n": 96,
+    "raw_json_valid_pct": 0.0,
+    "json_valid_pct": 7.29,
+    "schema_compliant_pct": 0.0,
+    "exact_match_strict_pct": 0.0,
+    "exact_match_pct": 0.0,
+    "domain_acc_pct": 3.12,
+    "action_acc_pct": 0.0,
+    "priority_acc_pct": 1.04,
+    "field_precision_pct": 17.39,
+    "field_recall_pct": 0.5,
+    "field_f1_pct": 0.97,
+    "error_taxonomy": {
+      "INVALID_JSON": 89,
+      "WRONG_ACTION": 5,
+      "WRONG_SCHEMA_KEYS": 2
+    },
+    "per_domain": {
+      "calendar_scheduling": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "data_reporting": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "ecommerce_order": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "it_support": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      },
+      "smart_home": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 5.37
+      },
+      "travel_booking": {
+        "n": 16,
+        "exact_match_pct": 0.0,
+        "schema_compliant_pct": 0.0,
+        "field_f1_pct": 0.0
+      }
+    },
+    "eval_wall_sec": 129.52,
+    "latency_ms_per_example": 1349.1,
+    "throughput_ex_per_sec": 0.74
+  }
+}
